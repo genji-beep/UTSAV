@@ -1,0 +1,96 @@
+.l3 .l2-hero { gap: 6px; }
+.mem-over { margin: 8px 0 0; font-size: 10px; letter-spacing: 2.5px; color: var(--rose-deep); animation: rise 1s 0.9s both cubic-bezier(.2, .8, .2, 1); }
+.mem-title {
+  margin: 0; font-family: "Lora", serif; font-style: italic; font-weight: 400;
+  font-size: clamp(32px, 4vw, 54px); line-height: 1.15; color: var(--ink);
+  animation: rise 1s 1s both cubic-bezier(.2, .8, .2, 1);
+}
+
+.mem-stage { position: relative; margin-top: clamp(30px, 4.5vw, 64px); }
+.mem-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 4.6vw, 66px) clamp(22px, 4.8vw, 72px);
+  padding-inline: clamp(0px, 6vw, 84px);
+}
+
+.mem {
+  position: relative; margin: 0; padding: 10px 10px 0;
+  background: var(--cream); border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(110, 59, 72, 0.14), 0 1px 2px rgba(110, 59, 72, 0.1);
+  transform: rotate(var(--rot, 0deg));
+  animation: pop-d 0.8s var(--d, 0s) both cubic-bezier(.3, 1.5, .5, 1);
+  transition: scale 0.25s ease, translate 0.25s ease;
+}
+.mem::before {
+  content: ""; position: absolute; top: -9px; left: 50%; z-index: 2;
+  width: 62px; height: 19px; transform: translateX(-50%) rotate(-2deg);
+  background: var(--tape); box-shadow: 0 1px 2px rgba(110, 59, 72, 0.1);
+}
+@media (hover: hover) { .mem:hover { scale: 1.03; translate: 0 -4px; z-index: 4; } }
+
+.mem-frame {
+  position: relative; display: grid; place-items: center; width: 100%; padding: 0; border: 0;
+  aspect-ratio: 5 / 4; overflow: hidden; border-radius: 2px;
+  background: var(--tone, var(--line)); color: var(--cream);
+}
+.mem-frame { cursor: pointer; -webkit-tap-highlight-color: transparent; animation: mem-nudge 1.4s calc(var(--d, 0s) + 2.6s) 2 ease-in-out; }
+.mem-frame img, .mem-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mem-ph { font-size: 34px; color: rgba(181, 82, 112, 0.45); }
+
+.mem-frame:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+
+.mem figcaption {
+  padding: 8px 4px 4px; text-align: center;
+  font-family: "Caveat", cursive; font-size: 21px; line-height: 1.2; color: var(--ink);
+}
+.mem-meta {
+  display: flex; justify-content: space-between; gap: 8px; padding: 0 4px 10px;
+  font-size: 9px; letter-spacing: 1.6px; color: var(--muted);
+}
+
+.mem-empty { text-align: center; font-family: "Caveat", cursive; font-size: 24px; color: var(--rose); padding: 40px 12px; }
+.mem-empty code { font-family: inherit; background: var(--cream); padding: 0 8px; border-radius: 6px; }
+.mem-eof { min-width: 96px; text-align: right; font-family: "Caveat", cursive; font-size: 21px; color: var(--rose); pointer-events: none; }
+
+.mem-stage .mem-deco { z-index: 3; }
+.mem-cat     { left: -5%;   top: 0;      width: clamp(64px, 7.2vw, 104px); --rot: -4deg; --d: 1.2s; }
+.mem-ribbon  { right: -3.5%; top: 8%;    width: clamp(40px, 4.2vw, 60px);  --rot: 12deg; --d: 1.4s; }
+.mem-cake    { left: -4.5%; top: 48%;    width: clamp(48px, 5.2vw, 76px);  --rot: -5deg; --d: 1.5s; }
+.mem-tulips  { right: -4.5%; top: 42%;   width: clamp(46px, 5vw, 72px);    --rot: 6deg;  --d: 1.6s; }
+.mem-bow     { left: -3.5%; bottom: 1%;  width: clamp(44px, 5vw, 70px);    --rot: -8deg; --d: 1.7s; }
+.mem-shades  { right: -5%;  bottom: 0;   width: clamp(64px, 7vw, 100px);   --rot: 5deg;  --d: 1.8s; }
+
+@media (max-width: 1099px) {
+  .mem-stage .mem-deco { display: none; }
+  .mem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; margin-inline: auto; padding-inline: 0; }
+}
+@media (max-width: 700px) {
+  .mem-grid { gap: 30px 16px; }
+  .mem { padding: 8px 8px 0; }
+  .mem::before { width: 48px; height: 15px; top: -7px; }
+  .mem figcaption { font-size: 17px; padding-top: 6px; }
+  .mem-meta { font-size: 8px; letter-spacing: 1px; padding-bottom: 8px; }
+  .mem-eof { min-width: 70px; font-size: 19px; }
+  .mem-over { font-size: 9px; }
+}
+
+.mem-open {
+  position: absolute; top: 7px; right: 7px; z-index: 2; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--rose); background: rgba(255, 252, 246, 0.88);
+  box-shadow: 0 1px 4px rgba(110, 59, 72, 0.25); pointer-events: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.mem-open svg { width: 13px; height: 13px; }
+@media (hover: hover) { .mem-frame:hover .mem-open { background: var(--rose); color: var(--cream); } }
+
+@keyframes mem-nudge {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(181, 82, 112, 0); }
+  40% { transform: scale(1.035); box-shadow: 0 0 0 8px rgba(181, 82, 112, 0.2); }
+}
+
+.mem-tapcap { display: inline-block; animation: tapcap 2.2s 3s infinite ease-in-out; }
+@keyframes tapcap { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mem, .mem-over, .mem-title, .mem-frame, .mem-tapcap { animation: none; }
+}
