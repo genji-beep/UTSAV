@@ -1,11 +1,11 @@
 export const NOTE = {
-  title: "Happy Birthday, Veduuu! 🥳🎉",
+  title: "Happy Birthday, Utsavvvv! 🥳🎉",
   paragraphs: [
     "I don't have a lot of words this year, because you already know how much your friendship means to me and how grateful I am to have you in my corner. 💛",
-    "You make the world a better place, and somehow you can make any bad day bearable. Thank you for being the kind of friend who shows up, laughs at my worst jokes, and stays through everything. I just wish to see you soon and hug you the tightest. 🤗 Miss you, Vedu.",
+    "You make the world a better place, and somehow you. Thank you for being the kind of friend who shows up, laughs at rujan's worst jokes, and stays through everything. I just wish to see you soon and hug you the tightest(not me).",
     "Wishing you an amazing year ahead, full of good things and great achievements. Keep spreading your shine wherever you walk. ✨",
   ],
-  signoff: "Happiest Birthday, Vedu! Your friend, always 🤗",
+  signoff: "Happiest Birthday, Utsavvvv! Padhnu babu dherai mehenat le :P",
 };
 
 export const TONES = {
